@@ -83,6 +83,8 @@ cmake -S . -B build-cmake && cmake --build build-cmake && ctest --test-dir build
 
 ## Consuming it
 
+From the root of the consuming project (not this checkout):
+
 ```bash
 git submodule add https://github.com/COG-GTM/capacity-lib.git vendor/capacity-lib
 ```
