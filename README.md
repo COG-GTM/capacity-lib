@@ -42,8 +42,9 @@ link's total and allocated figures.
   for the Makefile build
 - CMake 3.20 or newer for the CMake build: `ctest --test-dir` needs 3.20
   (older `ctest` ignores the flag and reports "No tests were found!!!" with exit 0).
-  If your distro ships older CMake (Debian 11 has 3.18), install a newer one with
-  `python3 -m pip install cmake` (in a venv where pip is externally managed).
+  If your distro ships older CMake (Debian 11 has 3.18), install a newer one in a venv:
+  `sudo apt-get install -y python3-venv && python3 -m venv ~/cmake-venv &&
+  ~/cmake-venv/bin/pip install cmake && export PATH=~/cmake-venv/bin:$PATH`
 - `git` to clone or add the submodule; Python 3 for the ctypes binding
 
 On Debian/Ubuntu:
