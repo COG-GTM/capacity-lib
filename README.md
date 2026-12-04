@@ -41,10 +41,7 @@ link's total and allocated figures.
 - A C++ compiler (`g++`) and a C compiler (`cc`) for either build; `make` and `ar`
   for the Makefile build
 - CMake 3.20 or newer for the CMake build: `ctest --test-dir` needs 3.20
-  (older `ctest` ignores the flag and reports "No tests were found!!!" with exit 0).
-  If your distro ships older CMake (Debian 11 has 3.18), install a newer one in a venv:
-  `sudo apt-get install -y python3-venv && python3 -m venv ~/cmake-venv &&
-  ~/cmake-venv/bin/pip install cmake && export PATH=~/cmake-venv/bin:$PATH`
+  (older `ctest` ignores the flag and reports "No tests were found!!!" with exit 0)
 - `git` to clone or add the submodule; Python 3 for the ctypes binding
 
 On Debian/Ubuntu:
@@ -52,6 +49,16 @@ On Debian/Ubuntu:
 ```bash
 sudo apt-get update && sudo apt-get install -y build-essential cmake git python3
 ```
+
+If `cmake --version` then shows older than 3.20 (Debian 11 ships 3.18), install a
+newer CMake in a venv:
+
+```bash
+sudo apt-get install -y python3-venv && python3 -m venv ~/cmake-venv
+~/cmake-venv/bin/pip install cmake && export PATH=~/cmake-venv/bin:$PATH
+```
+
+On other platforms, install CMake 3.20+ from your package manager or cmake.org.
 
 ## Build and test
 
