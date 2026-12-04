@@ -36,9 +36,23 @@ All figures are integer mbps.
 `can_support` applies the standard buffer itself, so callers only pass the
 link's total and allocated figures.
 
+## Prerequisites
+
+- `make`, a C++ compiler (`g++`), a C compiler (`cc`) and `ar` for the Makefile build
+- CMake 3.20 or newer for the CMake build: `ctest --test-dir` needs 3.20
+  (older `ctest` ignores the flag and reports "No tests were found!!!" with exit 0)
+- `git` to clone or add the submodule; Python 3 for the ctypes binding
+
+On Debian/Ubuntu:
+
+```bash
+sudo apt-get install -y build-essential cmake git python3
+```
+
 ## Build and test
 
 ```bash
+git clone https://github.com/COG-GTM/capacity-lib.git && cd capacity-lib
 make            # build/libcapacity.a, build/libcapacity.so, test binaries
 make check      # C++ unit tests + a plain-C test of the header
 ```
@@ -60,3 +74,5 @@ git submodule add https://github.com/COG-GTM/capacity-lib.git vendor/capacity-li
   this from its Makefile), or link `build/libcapacity.a`.
 - Python: `make -C vendor/capacity-lib lib` and load `build/libcapacity.so`
   with `ctypes` (vantage-telco's `app/inventory/capacity_lib.py`).
+  Set `restype = ctypes.c_char_p` on `capacity_rule` and `capacity_lib_version`;
+  ctypes assumes `int` returns otherwise.
