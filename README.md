@@ -38,21 +38,31 @@ link's total and allocated figures.
 
 ## Prerequisites
 
-- `make`, a C++ compiler (`g++`), a C compiler (`cc`) and `ar` for the Makefile build
+- A C++ compiler (`g++`) and a C compiler (`cc`) for either build; `make` and `ar`
+  for the Makefile build
 - CMake 3.20 or newer for the CMake build: `ctest --test-dir` needs 3.20
-  (older `ctest` ignores the flag and reports "No tests were found!!!" with exit 0)
+  (older `ctest` ignores the flag and reports "No tests were found!!!" with exit 0).
+  If your distro ships older CMake (Debian 11 has 3.18), install a newer one with
+  `python3 -m pip install cmake` (in a venv where pip is externally managed).
 - `git` to clone or add the submodule; Python 3 for the ctypes binding
 
 On Debian/Ubuntu:
 
 ```bash
-sudo apt-get install -y build-essential cmake git python3
+sudo apt-get update && sudo apt-get install -y build-essential cmake git python3
 ```
 
 ## Build and test
 
+Clone the repo and run every build command from its root:
+
 ```bash
 git clone https://github.com/COG-GTM/capacity-lib.git && cd capacity-lib
+```
+
+With make:
+
+```bash
 make            # build/libcapacity.a, build/libcapacity.so, test binaries
 make check      # C++ unit tests + a plain-C test of the header
 ```
