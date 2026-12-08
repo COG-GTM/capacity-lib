@@ -57,6 +57,8 @@ git submodule add https://github.com/COG-GTM/capacity-lib.git vendor/capacity-li
 
 - C/C++: add `-Ivendor/capacity-lib/include` and compile
   `vendor/capacity-lib/src/capacity.cpp` into your binary (meridian-telco does
-  this from its Makefile), or link `build/libcapacity.a`.
-- Python: `make -C vendor/capacity-lib lib` and load `build/libcapacity.so`
+  this from its Makefile), or run `make -C vendor/capacity-lib lib` and link
+  `vendor/capacity-lib/build/libcapacity.a`.
+- Python: `make -C vendor/capacity-lib lib` and load
+  `vendor/capacity-lib/build/libcapacity.so`
   with `ctypes` (vantage-telco's `app/inventory/capacity_lib.py`).
